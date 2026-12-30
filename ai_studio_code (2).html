@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090e16">
+<meta name="description" content="StudyFlow Pro — Smart Student Workspace with AI StudyBot & Proactive Reminders">
+<title>StudyFlow Pro — Student Workspace & AI Bot</title>
+<style>
+:root{
+  --bg:#090e16;
+  --panel:#111926;
+  --panel2:#172233;
+  --line:#243347;
+  --txt:#f2f6fc;
+  --muted:#8fa0b5;
+  --blue:#9ecaff;
+  --blue2:#d5e8ff;
+  --accent:#66a8ff;
+  --ink:#0f2035;
+  --green:#8de0b4;
+  --amber:#f1c87a;
+  --red:#ff94a3;
+  --purple:#b9a7ff;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--txt);
+  font:14.5px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 0%,#1f3a5c 0%,transparent 35%),
+    radial-gradient(ellipse at 95% 15%,#222846 0%,transparent 30%),
+    linear-gradient(155deg,#080c13,#0d1420 58%,#080b11);
+  min-height:100vh;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-thumb{background:#2a3a50;border-radius:10px}
+
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh;max-width:1440px;margin:auto}
+
+/* SIDEBAR */
+aside.sidebar{
+  position:sticky;top:0;height:100vh;
+  padding:24px 16px;
+  border-right:1px solid var(--line);
+  background:rgba(11,17,27,.72);
+  backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;gap:20px;
+  overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px}
+.logo{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(145deg,#e2f2ff,#86b9ee);
+  color:var(--ink);display:grid;place-items:center;
+  font-weight:900;font-size:18px;
+  box-shadow:0 6px 24px rgba(134,185,238,.28);flex:none;
+}
+.brand strong{display:block;font-size:15px;letter-spacing:1.2px}
+.brand small{display:block;font-size:10px;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase}
+
+.navgroup-label{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#687b92;padding:6px 10px 4px;font-weight:700}
+.sidenav{display:grid;gap:4px}
+.navbtn{
+  width:100%;border:0;background:transparent;color:#a8b6c8;
+  padding:10px 12px;border-radius:12px;
+  display:flex;align-items:center;gap:11px;font-size:13px;font-weight:550;
+  transition:all .15s ease;text-align:left;
+}
+.navbtn:hover{background:rgba(255,255,255,.05);color:var(--txt)}
+.navbtn.active{
+  background:linear-gradient(135deg,rgba(158,202,255,.2),rgba(102,168,255,.12));
+  color:#e4f0ff;border:1px solid rgba(158,202,255,.25);
+}
+.navbtn .ico{width:18px;text-align:center;font-size:15px;opacity:.9}
+.navbtn.active .ico{color:var(--blue)}
+.badge{
+  margin-left:auto;font-size:10px;font-weight:800;
+  padding:2px 7px;border-radius:20px;
+  background:var(--blue);color:var(--ink);
+}
+.badge.warn{background:var(--amber);color:#261a05}
+.badge.danger{background:var(--red);color:#300b13}
+
+.sidefooter{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;
+}
+.avatar{
+  width:36px;height:36px;border-radius:50%;flex:none;
+  background:linear-gradient(145deg,#cbe5ff,#89b9ec);
+  color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px;
+}
+
+/* MAIN AREA */
+.mainwrap{padding:24px clamp(16px,3.2vw,42px) 90px;min-width:0}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:26px;flex-wrap:wrap;
+}
+.eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:750}
+.topdate{font-size:12px;color:var(--muted);margin-top:2px}
+.topactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.btn{
+  border:0;border-radius:11px;padding:9px 14px;font-weight:700;font-size:12.5px;
+  background:linear-gradient(135deg,#d2e8ff,#91bff0);color:var(--ink);
+  display:inline-flex;align-items:center;gap:6px;transition:transform .15s,opacity .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.small{padding:7px 11px;font-size:12px}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);color:var(--txt)}
+.btn.danger{background:rgba(255,148,163,.14);border:1px solid rgba(255,148,163,.3);color:#ffc6cf}
+.btn.success{background:rgba(141,224,180,.16);border:1px solid rgba(141,224,180,.35);color:#bdf5d7}
+.iconbtn{
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  color:#c2d0e2;display:grid;place-items:center;flex:none;
+}
+.iconbtn:hover{background:rgba(255,255,255,.12);color:#fff}
+
+.view{display:none;animation:fade .18s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.pagehead h1{font-size:clamp(24px,3.4vw,34px);letter-spacing:-1px;margin:4px 0 4px;line-height:1.15}
+.muted{color:var(--muted)}
+.smalltext{font-size:12px;color:var(--muted)}
+
+/* HERO & STATS */
+.hero{
+  background:linear-gradient(120deg,#d5eaff 0%,#a7cef6 56%,#89b6ea 100%);
+  color:#112338;border-radius:22px;padding:22px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  box-shadow:0 18px 45px rgba(114,186,255,.18);margin-bottom:18px;position:relative;overflow:hidden;
+}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.28);right:-50px;top:-110px;pointer-events:none}
+.hero h2{margin:4px 0;font-size:20px;letter-spacing:-.4px}
+.hero p{margin:0;color:#2e4866;font-size:13.5px}
+.ring{
+  width:84px;height:84px;border-radius:50%;flex:none;
+  display:grid;place-items:center;position:relative;
+  background:conic-gradient(#153250 var(--p,0%),rgba(255,255,255,.6) 0);
+}
+.ring:before{content:"";position:absolute;inset:8px;background:#c4e0fc;border-radius:50%}
+.ring strong{position:relative;z-index:1;font-size:17px;color:#112338}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat,.card{
+  background:linear-gradient(145deg,rgba(23,34,51,.94),rgba(16,24,36,.96));
+  border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);
+  padding:16px 18px;box-shadow:0 10px 28px rgba(0,0,0,.22);
+}
+.stat .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.9px}
+.stat .num{font-size:26px;font-weight:800;letter-spacing:-.8px;margin:6px 0 2px}
+.stat .foot{font-size:11px;color:#7f92a8}
+
+.dashgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr);gap:16px}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.cardhead h3{margin:0;font-size:15.5px;font-weight:700}
+.colgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stack{display:grid;gap:10px}
+
+/* REMINDER BANNER */
+.reminder-banner{
+  display:none;margin-bottom:16px;
+  background:linear-gradient(135deg,rgba(241,200,122,.16),rgba(158,202,255,.12));
+  border:1px solid rgba(241,200,122,.4);border-radius:16px;padding:14px 16px;
+  align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.reminder-banner.show{display:flex}
+
+/* TASKS & ITEMS */
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip{
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);
+  color:#aebcd0;border-radius:24px;padding:6px 13px;font-size:12px;
+}
+.chip.active{background:var(--blue);color:var(--ink);border-color:var(--blue);font-weight:700}
+
+.task{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;transition:border-color .15s,transform .15s;
+}
+.task:hover{border-color:rgba(158,202,255,.32)}
+.task.done{opacity:.6}
+.check{
+  width:21px;height:21px;border-radius:7px;border:1.5px solid #7488a1;
+  background:transparent;color:var(--ink);display:grid;place-items:center;flex:none;font-size:12px;font-weight:900;
+}
+.task.done .check{background:var(--green);border-color:var(--green)}
+.task.done .tasktitle{text-decoration:line-through;color:#8293a7}
+.taskmain{flex:1;min-width:0}
+.tasktitle{font-weight:650;font-size:13.5px;overflow-wrap:anywhere}
+.taskmeta{font-size:11.5px;color:var(--muted);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}
+
+.pill{font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+.pill.blue{background:rgba(158,202,255,.15);color:var(--blue)}
+.pill.red{background:rgba(255,148,163,.16);color:var(--red)}
+.pill.amber{background:rgba(241,200,122,.16);color:var(--amber)}
+.pill.green{background:rgba(141,224,180,.16);color:var(--green)}
+
+.item{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+  border-radius:15px;padding:15px;
+}
+.itemhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.item h4{margin:0 0 3px;font-size:14.5px}
+.progressbar{height:7px;background:rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin-top:9px}
+.progressbar span{display:block;height:100%;background:linear-gradient(90deg,#7fb8f5,#cce5ff);border-radius:20px;transition:width .25s}
+.progressbar span.warn{background:linear-gradient(90deg,#e09b57,#f1c87a)}
+.progressbar span.danger{background:linear-gradient(90deg,#df6c7d,#ff94a3)}
+
+.quickrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+.quickrow:last-child{border:0}
+.empty{text-align:center;color:var(--muted);padding:26px 14px;border:1px dashed rgba(255,255,255,.18);border-radius:14px;font-size:13px}
+
+/* FORMS & INPUTS */
+.field{display:grid;gap:6px;margin:10px 0}
+.field label{font-size:11.5px;color:#9eb0c6;font-weight:600}
+.input,.field input,.field select,.field textarea{
+  width:100%;background:#0b121d;border:1px solid rgba(255,255,255,.15);
+  color:var(--txt);padding:10px 12px;border-radius:11px;outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus,.input:focus{border-color:var(--blue)}
+.field textarea{min-height:100px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:130px}
+
+/* CALENDAR */
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calday{
+  padding:10px 3px;text-align:center;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.04);border-radius:11px;color:#d6e2f2;font-size:13px;
+}
+.calday.today{background:var(--blue);color:var(--ink);font-weight:800;border-color:var(--blue)}
+.calday.selected{outline:2px solid var(--amber)}
+.calday small{display:block;font-size:11px;height:12px;color:var(--amber)}
+.calday.today small{color:var(--ink)}
+
+/* TIMER */
+.timerwrap{text-align:center;padding:28px 18px}
+.timerdisplay{font-size:clamp(52px,8vw,74px);font-weight:800;letter-spacing:-2px;margin:14px 0;font-variant-numeric:tabular-nums}
+
+/* AI CHATBOT */
+.bot-shell{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}
+.chatbox{
+  display:flex;flex-direction:column;height:min(66vh,580px);
+  background:linear-gradient(145deg,rgba(20,30,45,.95),rgba(13,20,31,.98));
+  border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;
+}
+.chathead{
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(255,255,255,.03);
+}
+.botavatar{
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,#b9a7ff,#82c0ff);
+  color:#101c2d;display:grid;place-items:center;font-weight:900;font-size:16px;
+}
+.chatmsgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:84%;padding:11px 14px;border-radius:15px;font-size:13.5px;line-height:1.5;white-space:pre-wrap}
+.msg.bot{align-self:flex-start;background:#192538;border:1px solid rgba(158,202,255,.18);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#cde5ff,#91bff0);color:var(--ink);font-weight:550;border-bottom-right-radius:4px}
+.msg time{display:block;font-size:10px;opacity:.65;margin-top:5px}
+.quickprompts{padding:8px 14px;border-top:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;background:rgba(0,0,0,.15)}
+.quickprompts button{white-space:nowrap;font-size:11.5px;padding:5px 10px;border-radius:20px;border:1px solid rgba(158,202,255,.25);background:rgba(158,202,255,.08);color:#d7e8ff}
+.chatinput{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px;background:rgba(10,16,25,.9)}
+.chatinput input{flex:1;background:#111a28;border:1px solid var(--line);border-radius:12px;padding:10px 13px;outline:none}
+.chatinput input:focus{border-color:var(--blue)}
+
+/* FLOATING BOT FAB */
+.botfab{
+  position:fixed;right:22px;bottom:24px;z-index:25;
+  border:0;border-radius:50px;padding:12px 18px;
+  background:linear-gradient(135deg,#b9a7ff,#8cc4ff);color:#0e1d30;
+  font-weight:800;font-size:13px;box-shadow:0 12px 32px rgba(0,0,0,.5);
+  display:flex;align-items:center;gap:8px;
+}
+.botfab .dot{width:9px;height:9px;border-radius:50%;background:#12804a;display:inline-block}
+
+/* MODAL & TOAST */
+.modalback{position:fixed;inset:0;background:rgba(4,8,14,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modalback.show{display:flex}
+.modal{width:min(500px,100%);max-height:90vh;overflow:auto;background:#121c2b;border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 12px;font-size:18px}
+
+.toast{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:#d5e9ff;color:var(--ink);padding:10px 18px;border-radius:30px;
+  font-weight:750;font-size:13px;z-index:50;display:none;box-shadow:var(--shadow);max-width:92vw;text-align:center;
+}
+.toast.show{display:block}
+
+/* MOBILE BAR & DRAWER */
+.mobilebar,.mobiledrawer{display:none}
+@media(max-width:960px){
+  .shell{grid-template-columns:1fr}
+  aside.sidebar{display:none}
+  .mainwrap{padding:18px 14px 96px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashgrid,.bot-shell{grid-template-columns:1fr}
+  .botfab{bottom:78px;right:14px;padding:10px 14px;font-size:12px}
+  .mobilebar{
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;
+    background:rgba(13,20,31,.94);border-top:1px solid var(--line);
+    backdrop-filter:blur(18px);justify-content:space-around;
+    padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+  }
+  .mobilebar button{
+    border:0;background:none;color:var(--muted);
+    font-size:10px;display:grid;place-items:center;gap:2px;padding:4px 8px;border-radius:10px;
+  }
+  .mobilebar button span{font-size:17px}
+  .mobilebar button.active{color:var(--blue);background:rgba(158,202,255,.1)}
+  .mobiledrawer.show{
+    display:grid;position:fixed;inset:0;background:rgba(5,9,15,.78);
+    backdrop-filter:blur(6px);z-index:45;align-items:end;
+  }
+  .drawerpanel{
+    background:#121c2b;border-top:1px solid var(--line);
+    border-radius:22px 22px 0 0;padding:18px 16px 26px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  }
+  .drawerpanel button{
+    border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);
+    border-radius:14px;padding:14px 8px;font-size:12px;display:grid;gap:6px;place-items:center;
+  }
+  .drawerpanel button span{font-size:20px}
+}
+@media(max-width:560px){
+  .colgrid{grid-template-columns:1fr}
+  .hero{padding:18px}
+  .ring{width:72px;height:72px}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="shell">
+  <!-- DESKTOP SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">✦</div>
+      <div><strong>STUDYFLOW</strong><small>Pro Workspace</small></div>
+    </div>
+
+    <div>
+      <div class="navgroup-label">Core</div>
+      <nav class="sidenav" id="sidenav">
+        <button class="navbtn active" data-view="dashboard"><span class="ico">⌂</span>Overview</button>
+        <button class="navbtn" data-view="tasks"><span class="ico">✓</span>My Tasks <span class="badge" id="navTaskBadge" style="display:none">0</span></button>
+        <button class="navbtn" data-view="planner"><span class="ico">▦</span>Day Planner</button>
+        <button class="navbtn" data-view="aibot"><span class="ico">◈</span>AI StudyBot <span class="badge warn" id="navBotBadge" style="display:none">!</span></button>
+      </nav>
+
+      <div class="navgroup-label" style="margin-top:12px">Academics</div>
+      <nav class="sidenav">
+        <button class="navbtn" data-view="subjects"><span class="ico">▤</span>Subjects</button>
+        <button class="navbtn" data-view="assignments"><span class="ico">❐</span>Assignments</button>
+        <button class="navbtn" data-view="exams"><span class="ico">◷</span>Exams & Dates</button>
+        <button class="navbtn" data-view="attendance"><span class="ico">▥</span>Attendance</button>
+        <button class="navbtn" data-view="notes"><span class="ico">✎</span>Notes</button>
+      </nav>
+
+      <div class="navgroup-label" style="margin-top:12px">Tools</div>
+      <nav class="sidenav">
+        <button class="navbtn" data-view="timer"><span class="ico">◉</span>Focus Room</button>
+        <button class="navbtn" data-view="calendar"><span class="ico">◫</span>Calendar</button>
+        <button class="navbtn" data-view="analytics"><span class="ico">↗</span>Analytics</button>
+        <button class="navbtn" data-view="profile"><span class="ico">⚙</span>Settings & Backup</button>
+      </nav>
+    </div>
+
+    <div class="sidefooter">
+      <div class="avatar" id="sideAvatar">S</div>
+      <div style="min-width:0">
+        <strong id="sideName" style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Student</strong>
+        <span class="smalltext" id="reminderStatusPill">Reminders ON</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="mainwrap">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Student Life Manager</div>
+        <div class="topdate" id="topDate"></div>
+      </div>
+      <div class="topactions">
+        <button class="btn ghost small" onclick="runReminderCheck(true)" title="Check pending reminders">🔔 Remind Check</button>
+        <button class="btn ghost small" onclick="exportData()">↧ Backup</button>
+        <button class="btn small" onclick="openModal('task')">＋ Add Task</button>
+      </div>
+    </header>
+
+    <!-- SMART PROACTIVE REMINDER BANNER -->
+    <div class="reminder-banner" id="reminderBanner">
+      <div style="flex:1;min-width:220px">
+        <strong style="color:var(--amber);font-size:13px">⏰ StudyBot Reminder</strong>
+        <div id="reminderBannerText" style="font-size:13px;margin-top:2px"></div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn small success" id="reminderActionBtn" onclick="showView('aibot')">Open StudyBot</button>
+        <button class="btn ghost small" onclick="snoozeReminders(15)">Snooze 15m</button>
+        <button class="iconbtn" onclick="dismissBanner()" title="Dismiss">✕</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="dashboard">
+      <div class="hero">
+        <div>
+          <div class="eyebrow" style="color:#2b4b70">Daily Progress</div>
+          <h2 id="heroGreeting">Good day, Student</h2>
+          <p id="heroSub">0 of 0 tasks completed today.</p>
+        </div>
+        <div class="ring" id="heroRing"><strong id="heroPercent">0%</strong></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="label">Tasks Left Today</div><div class="num" id="statLeft">0</div><div class="foot" id="statTotalFoot">0 planned today</div></div>
+        <div class="stat"><div class="label">Focus Study Time</div><div class="num" id="statHours">0m</div><div class="foot" id="statSessionsFoot">0 sessions done</div></div>
+        <div class="stat"><div class="label">Upcoming Exams</div><div class="num" id="statExams">0</div><div class="foot">scheduled ahead</div></div>
+        <div class="stat"><div class="label">Avg Attendance</div><div class="num" id="statAtt">—</div><div class="foot" id="statAttFoot">across subjects</div></div>
+      </div>
+
+      <div class="dashgrid">
+        <div class="stack">
+          <div class="card">
+            <div class="cardhead">
+              <h3>Today's Priorities</h3>
+              <button class="btn ghost small" onclick="showView('tasks')">Manage all</button>
+            </div>
+            <div class="filters">
+              <button class="chip active" onclick="setDashFilter('all',this)">All</button>
+              <button class="chip" onclick="setDashFilter('pending',this)">Pending</button>
+              <button class="chip" onclick="setDashFilter('done',this)">Completed</button>
+            </div>
+            <div class="stack" id="dashTasks"></div>
+          </div>
+
+          <div class="card">
+            <div class="cardhead"><h3>This Week's Rhythm</h3><span class="smalltext">Tasks completed</span></div>
+            <div class="calgrid" id="weekStrip"></div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="cardhead">
+              <h3>🤖 StudyBot Summary</h3>
+              <button class="btn small" onclick="showView('aibot')">Chat</button>
+            </div>
+            <div id="botMiniSummary" class="smalltext" style="line-height:1.6"></div>
+          </div>
+
+          <div class="card">
+            <div class="cardhead">
+              <h3>Upcoming Exams & Work</h3>
+              <button class="btn ghost small" onclick="showView('exams')">View</button>
+            </div>
+            <div id="dashUpcoming"></div>
+          </div>
+
+          <div class="card">
+            <div class="cardhead"><h3>Quick Overview</h3></div>
+            <div class="quickrow"><span class="muted">Overdue tasks</span><b id="quickOverdue">0</b></div>
+            <div class="quickrow"><span class="muted">Assignments pending</span><b id="quickAssign">0</b></div>
+            <div class="quickrow"><span class="muted">Notes saved</span><b id="quickNotes">0</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="view" id="tasks">
+      <div class="pagehead">
+        <div><div class="eyebrow">Stay Organised</div><h1>My Tasks</h1></div>
+        <button class="btn" onclick="openModal('task')">＋ New Task</button>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:14px">
+          <input class="input" id="taskSearch" placeholder="Search tasks by title or subject..." oninput="renderTasksPage()">
+          <select class="input" id="taskFilterSel" style="max-width:190px" onchange="renderTasksPage()">
+            <option value="all">All Tasks</option>
+            <option value="today">Today</option>
+            <option value="overdue">Overdue</option>
+            <option value="pending">Pending</option>
+            <option value="done">Completed</option>
+          </select>
+        </div>
+        <div class="stack" id="allTasksList"></div>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="view" id="planner">
+      <div class="pagehead">
+        <div><div class="eyebrow">Schedule</div><h1>Day Planner</h1></div>
+        <button class="btn" onclick="openModal('task')">＋ Add to Day</button>
+      </div>
+      <div class="card">
+        <div class="field" style="max-width:260px;margin-top:0">
+          <label>Select Date</label>
+          <input type="date" id="plannerDate" onchange="renderPlanner()">
+        </div>
+        <div class="stack" id="plannerList"></div>
+      </div>
+    </section>
+
+    <!-- AI STUDYBOT -->
+    <section class="view" id="aibot">
+      <div class="pagehead">
+        <div><div class="eyebrow">Custom AI Assistant</div><h1>StudyBot AI & Reminders</h1></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost small" onclick="runReminderCheck(true)">🔔 Force Reminder</button>
+          <button class="btn ghost small" onclick="clearChat()">🗑 Clear Chat</button>
+        </div>
+      </div>
+
+      <div class="bot-shell">
+        <div class="chatbox">
+          <div class="chathead">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="botavatar">✦</div>
+              <div>
+                <strong style="font-size:14px;display:block">StudyBot AI</strong>
+                <span class="smalltext">Reads your full study data • English & Hinglish</span>
+              </div>
+            </div>
+            <span class="pill green" id="botModeTag">Local Smart AI</span>
+          </div>
+
+          <div class="chatmsgs" id="chatMsgs"></div>
+
+          <div class="quickprompts">
+            <button onclick="sendQuick('Mera aaj ka plan kya hai?')">📅 Aaj ka plan</button>
+            <button onclick="sendQuick('Meri attendance kaisi hai?')">📊 Attendance check</button>
+            <button onclick="sendQuick('Upcoming exams aur assignments batao')">◷ Exams & Due</button>
+            <button onclick="sendQuick('Give me a smart study plan')">✨ Smart study plan</button>
+            <button onclick="sendQuick('Add task Revise Pharmaceutics today at 18:00')">➕ Add task via AI</button>
+          </div>
+
+          <form class="chatinput" onsubmit="event.preventDefault();sendChat()">
+            <input id="chatInput" placeholder="Ask anything or type: Add task Read Anatomy tomorrow..." autocomplete="off">
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="cardhead"><h3>⏰ Auto-Reminder Settings</h3></div>
+            <div class="field">
+              <label>Repeat Reminder Interval</label>
+              <select id="remInterval" onchange="updateReminderSettings()">
+                <option value="0">Off (Manual only)</option>
+                <option value="10">Every 10 minutes</option>
+                <option value="15">Every 15 minutes</option>
+                <option value="30">Every 30 minutes</option>
+                <option value="60">Every 1 hour</option>
+              </select>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:10px 0;cursor:pointer">
+              <input type="checkbox" id="remSound" onchange="updateReminderSettings()"> Play gentle sound chime
+            </label>
+            <button class="btn ghost small" style="width:100%" onclick="enableBrowserNotify()">🔔 Enable Browser Notifications</button>
+            <div class="smalltext" id="notifyPermLabel" style="margin-top:8px"></div>
+          </div>
+
+          <div class="card">
+            <div class="cardhead"><h3>📌 Active Alerts</h3></div>
+            <div id="activeAlertsList" class="stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="view" id="subjects">
+      <div class="pagehead">
+        <div><div class="eyebrow">Coursework</div><h1>Subjects</h1></div>
+        <button class="btn" onclick="openModal('subject')">＋ Add Subject</button>
+      </div>
+      <div class="colgrid" id="subjectList"></div>
+    </section>
+
+    <!-- ASSIGNMENTS -->
+    <section class="view" id="assignments">
+      <div class="pagehead">
+        <div><div class="eyebrow">Deadlines</div><h1>Assignments</h1></div>
+        <button class="btn" onclick="openModal('assignment')">＋ Add Assignment</button>
+      </div>
+      <div class="stack" id="assignmentList"></div>
+    </section>
+
+    <!-- EXAMS -->
+    <section class="view" id="exams">
+      <div class="pagehead">
+        <div><div class="eyebrow">Be Ready</div><h1>Exams & Important Dates</h1></div>
+        <button class="btn" onclick="openModal('exam')">＋ Add Exam</button>
+      </div>
+      <div class="colgrid" id="examList"></div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section class="view" id="attendance">
+      <div class="pagehead">
+        <div><div class="eyebrow">75% Tracker</div><h1>Attendance</h1></div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="row">
+          <div class="field" style="margin:0">
+            <label>Select Subject</label>
+            <select id="attSubjectSelect"></select>
+          </div>
+          <div class="field" style="margin:0;max-width:190px">
+            <label>Date</label>
+            <input type="date" id="attDateInput">
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn success" onclick="markAttendance(true)">✓ Mark Present</button>
+          <button class="btn danger" onclick="markAttendance(false)">✕ Mark Absent</button>
+        </div>
+      </div>
+      <div class="colgrid" id="attendanceList"></div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="view" id="notes">
+      <div class="pagehead">
+        <div><div class="eyebrow">Knowledge Base</div><h1>Notes</h1></div>
+        <button class="btn" onclick="openModal('note')">＋ New Note</button>
+      </div>
+      <div style="margin-bottom:14px">
+        <input class="input" id="noteSearch" placeholder="Search notes..." oninput="renderNotes()">
+      </div>
+      <div class="colgrid" id="notesList"></div>
+    </section>
+
+    <!-- FOCUS ROOM -->
+    <section class="view" id="timer">
+      <div class="pagehead"><div><div class="eyebrow">Deep Work</div><h1>Focus Room</h1></div></div>
+      <div class="card timerwrap">
+        <div class="eyebrow" id="timerModeLabel">POMODORO FOCUS</div>
+        <div class="timerdisplay" id="timerDisplay">25:00</div>
+        <div class="muted" id="timerStatus">Ready when you are.</div>
+        <div class="row" style="justify-content:center;max-width:460px;margin:18px auto 0">
+          <button class="btn" id="timerToggleBtn" onclick="toggleTimer()">▶ Start</button>
+          <button class="btn ghost" onclick="resetTimer()">↺ Reset</button>
+        </div>
+        <div class="filters" style="justify-content:center;margin-top:18px">
+          <button class="chip active" onclick="setTimerPreset(25,false,this)">25m Focus</button>
+          <button class="chip" onclick="setTimerPreset(50,false,this)">50m Deep</button>
+          <button class="chip" onclick="setTimerPreset(5,true,this)">5m Break</button>
+          <button class="chip" onclick="setTimerPreset(15,true,this)">15m Break</button>
+        </div>
+        <div class="smalltext" style="margin-top:14px">Total sessions: <b id="timerSessions">0</b> · Total focus: <b id="timerMinutesTotal">0m</b></div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="view" id="calendar">
+      <div class="pagehead">
+        <div><div class="eyebrow">Monthly View</div><h1>Calendar</h1></div>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:14px">
+          <div class="field" style="margin:0;max-width:220px"><label>Month</label><input type="month" id="calMonth" onchange="renderCalendar()"></div>
+        </div>
+        <div class="calgrid" id="calGrid"></div>
+        <div id="calEvents" style="margin-top:18px"></div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="view" id="analytics">
+      <div class="pagehead"><div><div class="eyebrow">Consistency</div><h1>Analytics</h1></div></div>
+      <div class="stats">
+        <div class="stat"><div class="label">All-Time Done</div><div class="num" id="anDone">0</div></div>
+        <div class="stat"><div class="label">Focus Sessions</div><div class="num" id="anSessions">0</div></div>
+        <div class="stat"><div class="label">Total Minutes</div><div class="num" id="anMins">0</div></div>
+        <div class="stat"><div class="label">Avg Attendance</div><div class="num" id="anAtt">—</div></div>
+      </div>
+      <div class="card">
+        <div class="cardhead"><h3>Last 7 Days Activity</h3></div>
+        <div id="analyticsBars"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE & SETTINGS -->
+    <section class="view" id="profile">
+      <div class="pagehead"><div><div class="eyebrow">Preferences</div><h1>Settings & Backup</h1></div></div>
+      <div class="colgrid">
+        <div class="card">
+          <div class="cardhead"><h3>Student Profile</h3></div>
+          <div class="field"><label>Your Name</label><input id="profileNameInput" placeholder="Enter your name"></div>
+          <div class="field"><label>Course / Goal (optional)</label><input id="profileCourseInput" placeholder="e.g. B.Pharm Semester 3"></div>
+          <button class="btn" onclick="saveProfile()">Save Profile</button>
+        </div>
+
+        <div class="card">
+          <div class="cardhead"><h3>Data & Backup</h3></div>
+          <p class="smalltext" style="margin-top:0">Data is stored locally in your browser. Export backups regularly.</p>
+          <div class="row">
+            <button class="btn" onclick="exportData()">↧ Export JSON</button>
+            <label class="btn ghost" style="justify-content:center;cursor:pointer">↥ Import JSON<input type="file" accept="application/json" hidden onchange="importData(event)"></label>
+          </div>
+          <button class="btn danger" style="margin-top:12px;width:100%" onclick="clearAllData()">Clear All Local Data</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- FLOATING BOT BUTTON -->
+<button class="botfab" onclick="showView('aibot')"><span class="dot"></span> Ask StudyBot</button>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobilebar" id="mobilebar">
+  <button class="active" data-view="dashboard" onclick="showView('dashboard')"><span>⌂</span>Home</button>
+  <button data-view="tasks" onclick="showView('tasks')"><span>✓</span>Tasks</button>
+  <button data-view="aibot" onclick="showView('aibot')"><span>◈</span>AI Bot</button>
+  <button data-view="timer" onclick="showView('timer')"><span>◉</span>Focus</button>
+  <button onclick="toggleDrawer(true)"><span>☰</span>More</button>
+</nav>
+
+<!-- MOBILE MORE DRAWER -->
+<div class="mobiledrawer" id="mobileDrawer" onclick="if(event.target===this)toggleDrawer(false)">
+  <div class="drawerpanel">
+    <button onclick="drawerGo('planner')"><span>▦</span>Planner</button>
+    <button onclick="drawerGo('subjects')"><span>▤</span>Subjects</button>
+    <button onclick="drawerGo('assignments')"><span>❐</span>Work</button>
+    <button onclick="drawerGo('exams')"><span>◷</span>Exams</button>
+    <button onclick="drawerGo('attendance')"><span>▥</span>Attend</button>
+    <button onclick="drawerGo('notes')"><span>✎</span>Notes</button>
+    <button onclick="drawerGo('calendar')"><span>◫</span>Calendar</button>
+    <button onclick="drawerGo('analytics')"><span>↗</span>Stats</button>
+    <button onclick="drawerGo('profile')"><span>⚙</span>Settings</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="cardhead">
+      <h3 id="modalTitle">Add Item</h3>
+      <button class="iconbtn" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'studyflow_pro_v3';
+const $ = id => document.getElementById(id);
+
+function localISO(d = new Date()){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function uid(){
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+}
+function esc(s=''){
+  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function dateLabel(iso){
+  if(!iso)return 'No date';
+  return new Date(iso+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+}
+function daysUntil(iso){
+  if(!iso)return 999;
+  return Math.round((new Date(iso+'T12:00:00') - new Date(localISO()+'T12:00:00')) / 86400000);
+}
+
+const DEFAULT_DB = () => ({
+  name: 'Student',
+  course: '',
+  tasks: [],
+  subjects: [
+    {id: uid(), name: 'Pharmaceutics', teacher: ''},
+    {id: uid(), name: 'Human Anatomy', teacher: ''},
+    {id: uid(), name: 'Pharmacognosy', teacher: ''}
+  ],
+  assignments: [],
+  exams: [],
+  notes: [],
+  attendance: [],
+  sessions: 0,
+  focusMinutes: 0,
+  history: {},
+  reminder: { intervalMinutes: 30, sound: true, snoozedUntil: 0, lastNotifiedAt: 0 },
+  chat: [
+    {
+      role: 'bot',
+      text: "Namaste! Main aapka StudyBot AI hoon. 🤖\nMain aapke saare tasks, subjects, attendance, exams aur notes track karta hoon — aur aapko time-to-time remind bhi karunga.\n\nTry asking: \"Mera aaj ka plan kya hai?\" ya \"Add task Revise Anatomy at 17:00\"",
+      time: new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+    }
+  ]
+});
+
+let db = loadDB();
+function loadDB(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if(raw && typeof raw === 'object'){
+      const base = DEFAULT_DB();
+      return {
+        ...base,
+        ...raw,
+        reminder: {...base.reminder, ...(raw.reminder || {})},
+        history: raw.history && typeof raw.history === 'object' ? raw.history : {},
+        chat: Array.isArray(raw.chat) && raw.chat.length ? raw.chat : base.chat
+      };
+    }
+  }catch(e){}
+  return DEFAULT_DB();
+}
+
+function save(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    renderAll();
+  }catch(e){
+    toast('Storage full! Export backup & clean old items.');
+  }
+}
+
+let toastTimer;
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+/* NAVIGATION */
+function showView(id){
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+  document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+  if(id === 'calendar') renderCalendar();
+  if(id === 'analytics') renderAnalytics();
+  if(id === 'aibot'){ renderChat(); renderActiveAlerts(); }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.navbtn[data-view]').forEach(b => b.addEventListener('click', ()=>showView(b.dataset.view)));
+function toggleDrawer(open){ $('mobileDrawer').classList.toggle('show', open); }
+function drawerGo(id){ toggleDrawer(false); showView(id); }
+
+/* SUBJECT HELPERS */
+function subjectOptions(selected=''){
+  return '<option value="">General / None</option>' +
+    db.subjects.map(s => `<option value="${esc(s.name)}" ${s.name===selected?'selected':''}>${esc(s.name)}</option>`).join('');
+}
+
+/* MODAL SYSTEM */
+function openModal(type, id=''){
+  const map = {task:'tasks', subject:'subjects', assignment:'assignments', exam:'exams', note:'notes'};
+  const old = id ? db[map[type]].find(x => x.id === id) : null;
+  const titles = {task:'Study Task', subject:'Subject', assignment:'Assignment', exam:'Exam / Important Date', note:'Study Note'};
+  $('modalTitle').textContent = (old ? 'Edit ' : 'Add ') + titles[type];
+
+  let html = '';
+  if(type === 'task'){
+    html = `
+      <div class="field"><label>Task Title</label><input id="fTitle" value="${esc(old?.title||'')}" placeholder="e.g. Revise Unit 2 Pharmaceutics"></div>
+      <div class="row">
+        <div class="field"><label>Subject</label><select id="fSubject">${subjectOptions(old?.subject||'')}</select></div>
+        <div class="field"><label>Priority</label><select id="fPriority">
+          <option ${old?.priority==='Low'?'selected':''}>Low</option>
+          <option ${(!old||old.priority==='Medium')?'selected':''}>Medium</option>
+          <option ${old?.priority==='High'?'selected':''}>High</option>
+        </select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Due Date</label><input id="fDate" type="date" value="${old?.date||localISO()}"></div>
+        <div class="field"><label>Reminder Time (optional)</label><input id="fTime" type="time" value="${old?.time||''}"></div>
+      </div>`;
+  } else if(type === 'subject'){
+    html = `
+      <div class="field"><label>Subject Name</label><input id="fTitle" value="${esc(old?.name||'')}" placeholder="e.g. Pharmacology"></div>
+      <div class="field"><label>Faculty / Notes (optional)</label><input id="fTeacher" value="${esc(old?.teacher||'')}" placeholder="e.g. Dr. Sharma"></div>`;
+  } else if(type === 'assignment'){
+    html = `
+      <div class="field"><label>Assignment Title</label><input id="fTitle" value="${esc(old?.title||'')}" placeholder="e.g. Lab Practical File"></div>
+      <div class="row">
+        <div class="field"><label>Subject</label><select id="fSubject">${subjectOptions(old?.subject||'')}</select></div>
+        <div class="field"><label>Due Date</label><input id="fDate" type="date" value="${old?.date||localISO()}"></div>
+      </div>`;
+  } else if(type === 'exam'){
+    html = `
+      <div class="field"><label>Exam / Test Name</label><input id="fTitle" value="${esc(old?.title||'')}" placeholder="e.g. Mid-Sem Exam"></div>
+      <div class="row">
+        <div class="field"><label>Subject</label><select id="fSubject">${subjectOptions(old?.subject||'')}</select></div>
+        <div class="field"><label>Exam Date</label><input id="fDate" type="date" value="${old?.date||localISO()}"></div>
+      </div>`;
+  } else if(type === 'note'){
+    html = `
+      <div class="field"><label>Note Title</label><input id="fTitle" value="${esc(old?.title||'')}" placeholder="Chapter summary"></div>
+      <div class="field"><label>Subject</label><select id="fSubject">${subjectOptions(old?.subject||'')}</select></div>
+      <div class="field"><label>Content</label><textarea id="fContent" placeholder="Write key formulas, definitions, revision points...">${esc(old?.content||'')}</textarea></div>`;
+  }
+
+  $('modalBody').innerHTML = html + `
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+      <button class="btn ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn" onclick="saveModal('${type}','${id}')">Save</button>
+    </div>`;
+  $('modalBack').classList.add('show');
+  setTimeout(()=>$('fTitle')?.focus(), 50);
+}
+function closeModal(){ $('modalBack').classList.remove('show'); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+function saveModal(type, id){
+  const title = $('fTitle')?.value.trim();
+  if(!title){ toast('Please enter a title'); return; }
+  const itemId = id || uid();
+
+  if(type === 'subject'){
+    const obj = {id: itemId, name: title, teacher: $('fTeacher').value.trim()};
+    upsert('subjects', obj);
+  } else if(type === 'task'){
+    const old = db.tasks.find(x=>x.id===itemId);
+    upsert('tasks', {
+      id: itemId, title,
+      subject: $('fSubject').value,
+      priority: $('fPriority').value,
+      date: $('fDate').value || localISO(),
+      time: $('fTime').value,
+      done: old ? old.done : false
+    });
+  } else if(type === 'assignment' || type === 'exam'){
+    const key = type === 'exam' ? 'exams' : 'assignments';
+    const old = db[key].find(x=>x.id===itemId);
+    upsert(key, {
+      id: itemId, title,
+      subject: $('fSubject').value,
+      date: $('fDate').value || localISO(),
+      done: old ? old.done : false
+    });
+  } else if(type === 'note'){
+    upsert('notes', {
+      id: itemId, title,
+      subject: $('fSubject').value,
+      content: $('fContent').value,
+      updated: dateLabel(localISO())
+    }, true);
+  }
+  closeModal();
+  save();
+  toast('Saved successfully!');
+}
+
+function upsert(key, obj, prepend=false){
+  const idx = db[key].findIndex(x=>x.id===obj.id);
+  if(idx >= 0) db[key][idx] = obj;
+  else prepend ? db[key].unshift(obj) : db[key].push(obj);
+}
+
+function delItem(key, id){
+  if(!confirm('Delete this item?')) return;
+  db[key] = db[key].filter(x=>x.id!==id);
+  save();
+  toast('Deleted');
+}
+
+/* TASKS */
+let dashFilter = 'all';
+function setDashFilter(f, btn){
+  dashFilter = f;
+  btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  renderDashboard();
+}
+
+function toggleTask(id){
+  const t = db.tasks.find(x=>x.id===id);
+  if(!t) return;
+  t.done = !t.done;
+  const k = t.date || localISO();
+  if(t.done) db.history[k] = (db.history[k] || 0) + 1;
+  else db.history[k] = Math.max(0, (db.history[k] || 1) - 1);
+  save();
+}
+
+function taskRowHTML(t){
+  const overdue = !t.done && t.date && t.date < localISO();
+  const pClass = t.priority === 'High' ? 'red' : t.priority === 'Medium' ? 'amber' : 'blue';
+  return `
+    <div class="task ${t.done?'done':''}">
+      <button class="check" onclick="toggleTask('${t.id}')" aria-label="Toggle task">${t.done?'✓':''}</button>
+      <div class="taskmain">
+        <div class="tasktitle">${esc(t.title)}</div>
+        <div class="taskmeta">
+          <span>${esc(t.subject||'General')}</span>
+          <span>• ${dateLabel(t.date)} ${t.time ? 'at '+esc(t.time) : ''}</span>
+          ${overdue ? '<span style="color:var(--red);font-weight:700">• Overdue</span>' : ''}
+        </div>
+      </div>
+      <span class="pill ${pClass}">${esc(t.priority||'Medium')}</span>
+      <button class="iconbtn" onclick="openModal('task','${t.id}')" title="Edit">✎</button>
+      <button class="iconbtn" onclick="delItem('tasks','${t.id}')" title="Delete">×</button>
+    </div>`;
+}
+
+function renderTasksPage(){
+  const q = ($('taskSearch')?.value || '').toLowerCase().trim();
+  const f = $('taskFilterSel')?.value || 'all';
+  const today = localISO();
+  let list = db.tasks.filter(t => {
+    if(q && !t.title.toLowerCase().includes(q) && !(t.subject||'').toLowerCase().includes(q)) return false;
+    if(f==='today') return t.date === today;
+    if(f==='overdue') return !t.done && t.date < today;
+    if(f==='pending') return !t.done;
+    if(f==='done') return t.done;
+    return true;
+  }).sort((a,b) => (a.done - b.done) || (a.date||'').localeCompare(b.date||'') || (a.time||'').localeCompare(b.time||''));
+
+  $('allTasksList').innerHTML = list.length ? list.map(taskRowHTML).join('') : '<div class="empty">No matching tasks found.</div>';
+}
+
+function renderPlanner(){
+  const date = $('plannerDate').value || localISO();
+  const list = db.tasks.filter(t=>t.date===date).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+  $('plannerList').innerHTML = list.length ? list.map(taskRowHTML).join('') : '<div class="empty">No tasks scheduled for '+dateLabel(date)+'.</div>';
+}
+
+/* SUBJECTS & ATTENDANCE */
+function attendanceStats(subName){
+  const rows = db.attendance.filter(a=>a.subject===subName);
+  const present = rows.filter(a=>a.present).length;
+  const total = rows.length;
+  const pct = total ? Math.round(present/total*100) : 0;
+  let need = 0;
+  if(total && pct < 75){
+    // (present + x) / (total + x) >= 0.75 => x >= 3*total - 4*present
+    need = Math.max(0, 3*total - 4*present);
+  }
+  return {present, total, pct, need};
+}
+
+function renderSubjects(){
+  $('subjectList').innerHTML = db.subjects.length ? db.subjects.map(s=>{
+    const subTasks = db.tasks.filter(t=>t.subject===s.name);
+    const done = subTasks.filter(t=>t.done).length;
+    const pct = subTasks.length ? Math.round(done/subTasks.length*100) : 0;
+    const att = attendanceStats(s.name);
+    return `
+      <div class="item">
+        <div class="itemhead">
+          <div>
+            <h4>${esc(s.name)}</h4>
+            <div class="smalltext">${esc(s.teacher||'Coursework subject')}</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="iconbtn" onclick="openModal('subject','${s.id}')">✎</button>
+            <button class="iconbtn" onclick="delItem('subjects','${s.id}')">×</button>
+          </div>
+        </div>
+        <div class="progressbar"><span style="width:${pct}%"></span></div>
+        <div class="smalltext" style="margin-top:8px;display:flex;justify-content:space-between">
+          <span>Tasks: ${done}/${subTasks.length}</span>
+          <span>Attendance: ${att.total ? att.pct+'%' : '—'}</span>
+        </div>
+      </div>`;
+  }).join('') : '<div class="empty">No subjects yet. Add your first subject!</div>';
+
+  $('attSubjectSelect').innerHTML = db.subjects.length
+    ? db.subjects.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('')
+    : '<option value="">Add a subject first</option>';
+}
+
+function markAttendance(present){
+  const sub = $('attSubjectSelect').value;
+  const date = $('attDateInput').value || localISO();
+  if(!sub){ toast('Please add a subject first'); return; }
+  db.attendance.push({id: uid(), subject: sub, date, present});
+  save();
+  toast(`${sub}: Marked ${present ? 'Present ✓' : 'Absent ✕'}`);
+}
+
+function undoLastAttendance(subName){
+  const idx = [...db.attendance].reverse().findIndex(a=>a.subject===subName);
+  if(idx < 0) return;
+  const realIdx = db.attendance.length - 1 - idx;
+  db.attendance.splice(realIdx, 1);
+  save();
+  toast('Last entry removed for '+subName);
+}
+
+function renderAttendance(){
+  $('attendanceList').innerHTML = db.subjects.length ? db.subjects.map(s=>{
+    const st = attendanceStats(s.name);
+    const barCls = st.total && st.pct < 65 ? 'danger' : st.total && st.pct < 75 ? 'warn' : '';
+    const msg = !st.total ? 'No classes recorded yet'
+      : st.pct < 75 ? `⚠️ Low! Attend next <b>${st.need}</b> classes straight for 75%`
+      : '✓ Safe zone (≥ 75%)';
+    return `
+      <div class="item">
+        <div class="itemhead">
+          <div>
+            <h4>${esc(s.name)}</h4>
+            <div class="smalltext">${st.present} present / ${st.total} total classes</div>
+          </div>
+          <strong style="font-size:22px;color:${st.total&&st.pct<75?'var(--amber)':'var(--green)'}">${st.total?st.pct+'%':'—'}</strong>
+        </div>
+        <div class="progressbar"><span class="${barCls}" style="width:${st.pct}%"></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px">
+          <span class="smalltext">${msg}</span>
+          ${st.total ? `<button class="btn ghost small" onclick="undoLastAttendance('${esc(s.name)}')">Undo last</button>` : ''}
+        </div>
+      </div>`;
+  }).join('') : '<div class="empty">Add subjects to track attendance.</div>';
+}
+
+/* ASSIGNMENTS & EXAMS */
+function toggleKeyDone(key, id){
+  const x = db[key].find(v=>v.id===id);
+  if(x){ x.done = !x.done; save(); }
+}
+
+function renderAssignments(){
+  const list = db.assignments.slice().sort((a,b)=>(a.done-b.done)||(a.date||'').localeCompare(b.date||''));
+  $('assignmentList').innerHTML = list.length ? list.map(a=>{
+    const d = daysUntil(a.date);
+    const badge = a.done ? '<span class="pill green">Submitted</span>'
+      : d < 0 ? `<span class="pill red">${Math.abs(d)}d overdue</span>`
+      : d === 0 ? '<span class="pill red">Due Today</span>'
+      : `<span class="pill blue">${d}d left</span>`;
+    return `
+      <div class="item">
+        <div class="itemhead">
+          <div>
+            <h4 style="${a.done?'text-decoration:line-through;opacity:.6':''}">${esc(a.title)}</h4>
+            <div class="smalltext">${esc(a.subject||'General')} · Due ${dateLabel(a.date)}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            ${badge}
+            <button class="btn small ${a.done?'ghost':'success'}" onclick="toggleKeyDone('assignments','${a.id}')">${a.done?'Reopen':'Mark Done'}</button>
+            <button class="iconbtn" onclick="openModal('assignment','${a.id}')">✎</button>
+            <button class="iconbtn" onclick="delItem('assignments','${a.id}')">×</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('') : '<div class="empty">No assignments added yet.</div>';
+}
+
+function renderExams(){
+  const list = db.exams.slice().sort((a,b)=>(a.done-b.done)||(a.date||'').localeCompare(b.date||''));
+  $('examList').innerHTML = list.length ? list.map(e=>{
+    const d = daysUntil(e.date);
+    const countdown = e.done ? 'Completed' : d < 0 ? 'Date passed' : d === 0 ? 'TODAY!' : d + ' days left';
+    return `
+      <div class="item">
+        <div class="itemhead">
+          <div>
+            <h4>${esc(e.title)}</h4>
+            <div class="smalltext">${esc(e.subject||'Exam')} · ${dateLabel(e.date)}</div>
+            <div style="margin-top:8px;font-weight:800;color:${d<=3&&!e.done?'var(--red)':'var(--blue)'}">${countdown}</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="iconbtn" onclick="toggleKeyDone('exams','${e.id}')" title="Mark done">${e.done?'↺':'✓'}</button>
+            <button class="iconbtn" onclick="openModal('exam','${e.id}')">✎</button>
+            <button class="iconbtn" onclick="delItem('exams','${e.id}')">×</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('') : '<div class="empty">No exams scheduled. Add important exam dates here.</div>';
+}
+
+/* NOTES */
+function renderNotes(){
+  const q = ($('noteSearch')?.value || '').toLowerCase().trim();
+  const list = db.notes.filter(n => !q || n.title.toLowerCase().includes(q) || (n.content||'').toLowerCase().includes(q) || (n.subject||'').toLowerCase().includes(q));
+  $('notesList').innerHTML = list.length ? list.map(n=>`
+    <div class="item">
+      <div class="itemhead">
+        <div>
+          <h4>${esc(n.title)}</h4>
+          <div class="smalltext">${esc(n.subject||'General')} · ${esc(n.updated||'')}</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="iconbtn" onclick="openModal('note','${n.id}')">✎</button>
+          <button class="iconbtn" onclick="delItem('notes','${n.id}')">×</button>
+        </div>
+      </div>
+      <p class="muted" style="white-space:pre-wrap;font-size:13px;margin:10px 0 0">${esc(n.content)}</p>
+    </div>`).join('') : '<div class="empty">No notes yet. Save revision points & formulas here.</div>';
+}
+
+/* CALENDAR */
+let selectedCalDate = localISO();
+function renderCalendar(){
+  const val = $('calMonth').value || localISO().slice(0,7);
+  const [y, m] = val.split('-').map(Number);
+  const first = new Date(y, m-1, 1).getDay();
+  const days = new Date(y, m, 0).getDate();
+  const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let html = names.map(n=>`<div class="smalltext" style="text-align:center;font-weight:700">${n}</div>`).join('');
+  for(let i=0;i<first;i++) html += '<div></div>';
+  const today = localISO();
+  for(let d=1;d<=days;d++){
+    const iso = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const has = db.tasks.some(x=>x.date===iso) || db.exams.some(x=>x.date===iso) || db.assignments.some(x=>x.date===iso);
+    html += `<button class="calday ${iso===today?'today':''} ${iso===selectedCalDate?'selected':''}" onclick="selectCalDay('${iso}')">${d}<small>${has?'•':''}</small></button>`;
+  }
+  $('calGrid').innerHTML = html;
+  selectCalDay(selectedCalDate, false);
+}
+function selectCalDay(iso, redraw=true){
+  selectedCalDate = iso;
+  if(redraw) renderCalendar();
+  const items = [
+    ...db.tasks.filter(x=>x.date===iso).map(x=>`✓ Task: ${x.title} ${x.done?'(Done)':''}`),
+    ...db.exams.filter(x=>x.date===iso).map(x=>`◷ Exam: ${x.title}`),
+    ...db.assignments.filter(x=>x.date===iso).map(x=>`❐ Due: ${x.title}`)
+  ];
+  $('calEvents').innerHTML = `<h4 style="margin:0 0 8px">Events on ${dateLabel(iso)}</h4>` +
+    (items.length ? items.map(i=>`<div class="quickrow">${esc(i)}</div>`).join('') : '<div class="smalltext">No events scheduled on this date.</div>');
+}
+
+/* POMODORO TIMER + AUDIO CHIME */
+let timerSeconds = 1500, timerPresetSecs = 1500, timerBreak = false, timerRunning = false, timerInt = null;
+function playChime(){
+  if(!db.reminder.sound) return;
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99].forEach((freq, i)=>{
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime + i*0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i*0.14 + 0.35);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i*0.14); osc.stop(ctx.currentTime + i*0.14 + 0.38);
+    });
+  }catch(e){}
+}
+function paintTimer(){
+  const m = String(Math.floor(timerSeconds/60)).padStart(2,'0');
+  const s = String(timerSeconds%60).padStart(2,'0');
+  $('timerDisplay').textContent = `${m}:${s}`;
+}
+function setTimerPreset(mins, isBreak, btn){
+  clearInterval(timerInt); timerRunning = false;
+  timerBreak = isBreak; timerPresetSecs = mins * 60; timerSeconds = timerPresetSecs;
+  $('timerModeLabel').textContent = isBreak ? 'BREAK TIME' : 'POMODORO FOCUS';
+  $('timerStatus').textContent = isBreak ? 'Recharge your mind.' : 'Ready when you are.';
+  $('timerToggleBtn').textContent = '▶ Start';
+  btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  paintTimer();
+}
+function toggleTimer(){
+  if(timerRunning){
+    clearInterval(timerInt); timerRunning = false;
+    $('timerToggleBtn').textContent = '▶ Resume';
+    $('timerStatus').textContent = 'Paused.';
+    return;
+  }
+  timerRunning = true;
+  $('timerToggleBtn').textContent = '❚❚ Pause';
+  $('timerStatus').textContent = timerBreak ? 'Relaxing...' : 'Deep focus in progress...';
+  timerInt = setInterval(()=>{
+    timerSeconds--; paintTimer();
+    if(timerSeconds <= 0){
+      clearInterval(timerInt); timerRunning = false;
+      playChime();
+      if(!timerBreak){
+        const mins = Math.round(timerPresetSecs/60);
+        db.sessions++; db.focusMinutes += mins;
+        const k = localISO(); db.history[k] = (db.history[k]||0) + 1;
+        save();
+        toast(`Great job! +${mins}m focus logged.`);
+      } else {
+        toast('Break complete! Ready to focus?');
+      }
+      timerSeconds = timerPresetSecs; paintTimer();
+      $('timerToggleBtn').textContent = '▶ Start';
+      $('timerStatus').textContent = 'Session complete!';
+    }
+  }, 1000);
+}
+function resetTimer(){
+  clearInterval(timerInt); timerRunning = false;
+  timerSeconds = timerPresetSecs; paintTimer();
+  $('timerToggleBtn').textContent = '▶ Start';
+  $('timerStatus').textContent = 'Ready when you are.';
+}
+
+/* ANALYTICS */
+function renderAnalytics(){
+  $('anDone').textContent = db.tasks.filter(t=>t.done).length;
+  $('anSessions').textContent = db.sessions;
+  $('anMins').textContent = db.focusMinutes + 'm';
+  $('anAtt').textContent = $('statAtt').textContent;
+
+  let html = '';
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const iso = localISO(d);
+    const count = db.history[iso] || db.tasks.filter(t=>t.date===iso&&t.done).length;
+    html += `
+      <div style="margin:11px 0">
+        <div style="display:flex;justify-content:space-between;font-size:12px">
+          <span>${d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</span>
+          <span class="muted">${count} actions</span>
+        </div>
+        <div class="progressbar"><span style="width:${Math.min(100, count*20)}%"></span></div>
+      </div>`;
+  }
+  $('analyticsBars').innerHTML = html;
+}
+
+/* DASHBOARD */
+function renderDashboard(){
+  const now = new Date(), today = localISO(now);
+  const hr = now.getHours();
+  const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  $('heroGreeting').textContent = `${greet}, ${db.name}`;
+  $('topDate').textContent = now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  const todays = db.tasks.filter(t=>t.date===today);
+  const doneToday = todays.filter(t=>t.done).length;
+  const pct = todays.length ? Math.round(doneToday/todays.length*100) : 0;
+
+  $('heroSub').textContent = todays.length
+    ? `${doneToday} of ${todays.length} tasks completed today.`
+    : 'No tasks planned for today yet. Add one small goal!';
+  $('heroPercent').textContent = pct + '%';
+  $('heroRing').style.setProperty('--p', pct + '%');
+
+  $('statLeft').textContent = todays.length - doneToday;
+  $('statTotalFoot').textContent = `${todays.length} planned today`;
+  $('statHours').textContent = db.focusMinutes >= 60 ? `${Math.floor(db.focusMinutes/60)}h ${db.focusMinutes%60}m` : `${db.focusMinutes}m`;
+  $('statSessionsFoot').textContent = `${db.sessions} sessions done`;
+
+  const upcomingExams = db.exams.filter(e=>!e.done && e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  $('statExams').textContent = upcomingExams.length;
+
+  const attRates = db.subjects.map(s=>attendanceStats(s.name)).filter(x=>x.total>0);
+  const avgAtt = attRates.length ? Math.round(attRates.reduce((a,b)=>a+b.pct,0)/attRates.length) + '%' : '—';
+  $('statAtt').textContent = avgAtt;
+
+  const filtered = todays.filter(t => dashFilter==='all' || (dashFilter==='done' ? t.done : !t.done));
+  $('dashTasks').innerHTML = filtered.length ? filtered.map(taskRowHTML).join('') : '<div class="empty">No tasks in this view.</div>';
+
+  // Week strip
+  let wHtml = '';
+  for(let i=0;i<7;i++){
+    const d = new Date(); d.setDate(d.getDate() - d.getDay() + i);
+    const k = localISO(d);
+    const cnt = db.history[k] || db.tasks.filter(t=>t.date===k&&t.done).length;
+    wHtml += `<div class="calday ${k===today?'today':''}">${d.toLocaleDateString('en',{weekday:'short'})}<br><b>${d.getDate()}</b><small>${cnt?'●':''}</small></div>`;
+  }
+  $('weekStrip').innerHTML = wHtml;
+
+  // Upcoming list
+  const upcomingMix = [
+    ...upcomingExams.slice(0,3).map(e=>({title:e.title, sub:'Exam', d:daysUntil(e.date)})),
+    ...db.assignments.filter(a=>!a.done).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,2).map(a=>({title:a.title, sub:'Assignment', d:daysUntil(a.date)}))
+  ];
+  $('dashUpcoming').innerHTML = upcomingMix.length ? upcomingMix.map(u=>`
+    <div class="quickrow">
+      <span><strong style="font-size:12.5px">${esc(u.title)}</strong><div class="smalltext">${u.sub}</div></span>
+      <span class="pill ${u.d<=2?'red':'blue'}">${u.d<0?'Overdue':u.d===0?'Today':u.d+'d'}</span>
+    </div>`).join('') : '<div class="smalltext">No upcoming exams or assignments.</div>';
+
+  const overdue = db.tasks.filter(t=>!t.done && t.date && t.date<today).length;
+  const pendingAssign = db.assignments.filter(a=>!a.done).length;
+  $('quickOverdue').textContent = overdue;
+  $('quickAssign').textContent = pendingAssign;
+  $('quickNotes').textContent = db.notes.length;
+
+  // Badges & Sidebar
+  const pendingTotal = db.tasks.filter(t=>!t.done).length;
+  $('navTaskBadge').style.display = pendingTotal ? 'inline-block' : 'none';
+  $('navTaskBadge').textContent = pendingTotal;
+  $('sideName').textContent = db.name;
+  $('sideAvatar').textContent = (db.name[0]||'S').toUpperCase();
+  $('botMiniSummary').innerHTML = buildAlertsSummaryHTML();
+}
+
+/* ============================================================
+   SMART REMINDER ENGINE ("BAAR-BAAR REMIND") & AI STUDYBOT
+============================================================ */
+function collectAlerts(){
+  const today = localISO();
+  const nowMin = new Date().getHours()*60 + new Date().getMinutes();
+  const alerts = [];
+
+  // 1. Timed tasks due soon or passed today
+  db.tasks.filter(t=>!t.done && t.date===today && t.time).forEach(t=>{
+    const [hh, mm] = t.time.split(':').map(Number);
+    const tMin = hh*60 + mm;
+    if(nowMin >= tMin - 15){
+      alerts.push({level:'high', text:`Scheduled task "${t.title}" (${t.time}) abhi pending hai!`});
+    }
+  });
+
+  // 2. Overdue tasks
+  const overdue = db.tasks.filter(t=>!t.done && t.date && t.date < today);
+  if(overdue.length) alerts.push({level:'high', text:`${overdue.length} overdue task(s) pending hain (e.g. "${overdue[0].title}").`});
+
+  // 3. Today's pending tasks
+  const todayPending = db.tasks.filter(t=>!t.done && t.date===today);
+  if(todayPending.length) alerts.push({level:'med', text:`Aaj ke ${todayPending.length} task(s) baaki hain.`});
+
+  // 4. Assignments due today/tomorrow/overdue
+  db.assignments.filter(a=>!a.done).forEach(a=>{
+    const d = daysUntil(a.date);
+    if(d <= 1) alerts.push({level:'high', text:`Assignment "${a.title}" ${d<0?'overdue hai!':d===0?'AAJ due hai!':'kal due hai!'}`});
+  });
+
+  // 5. Upcoming exams within 7 days
+  db.exams.filter(e=>!e.done).forEach(e=>{
+    const d = daysUntil(e.date);
+    if(d >= 0 && d <= 7) alerts.push({level: d<=2?'high':'med', text:`Exam "${e.title}" sirf ${d===0?'AAJ':d+' din baad'} hai!`});
+  });
+
+  // 6. Low attendance (< 75%)
+  db.subjects.forEach(s=>{
+    const st = attendanceStats(s.name);
+    if(st.total >= 3 && st.pct < 75){
+      alerts.push({level:'med', text:`${s.name} attendance ${st.pct}% hai (75% se kam). Agli ${st.need} classes zaroori hain.`});
+    }
+  });
+
+  return alerts;
+}
+
+function buildAlertsSummaryHTML(){
+  const alerts = collectAlerts();
+  if(!alerts.length) return '✨ Sab kuch track par hai! Koi urgent reminder pending nahi hai.';
+  return alerts.slice(0,3).map(a=>`<div style="margin-bottom:6px">• ${esc(a.text)}</div>`).join('') +
+    (alerts.length>3 ? `<div style="color:var(--blue)">+${alerts.length-3} more alerts in StudyBot</div>` : '');
+}
+
+function renderActiveAlerts(){
+  const alerts = collectAlerts();
+  $('navBotBadge').style.display = alerts.length ? 'inline-block' : 'none';
+  $('activeAlertsList').innerHTML = alerts.length
+    ? alerts.map(a=>`<div class="item" style="padding:10px 12px;border-color:${a.level==='high'?'rgba(255,148,163,.35)':'rgba(241,200,122,.3)'}"><div class="smalltext" style="color:var(--txt)">${esc(a.text)}</div></div>`).join('')
+    : '<div class="smalltext">No urgent alerts right now. Great going!</div>';
+}
+
+function runReminderCheck(manual=false){
+  const alerts = collectAlerts();
+  renderActiveAlerts();
+
+  if(!alerts.length){
+    if(manual) toast('All clear! Koi pending reminder nahi hai.');
+    return;
+  }
+
+  const now = Date.now();
+  const intervalMs = (db.reminder.intervalMinutes || 0) * 60000;
+  if(!manual){
+    if(!intervalMs) return;
+    if(now < (db.reminder.snoozedUntil || 0)) return;
+    if(now - (db.reminder.lastNotifiedAt || 0) < intervalMs) return;
+  }
+
+  db.reminder.lastNotifiedAt = now;
+  save();
+
+  const topMsg = alerts[0].text + (alerts.length > 1 ? ` (+${alerts.length-1} more)` : '');
+  $('reminderBannerText').textContent = topMsg;
+  $('reminderBanner').classList.add('show');
+  playChime();
+
+  // Also drop a proactive reminder inside StudyBot chat if not manual or if chat is open
+  pushBotMessage(`⏰ Reminder Check:\n${alerts.slice(0,4).map((a,i)=>`${i+1}. ${a.text}`).join('\n')}\n\nChaho toh bolo "Make today's plan" taaki main priority set kar doon!`);
+
+  if('Notification' in window && Notification.permission === 'granted'){
+    try{ new Notification('StudyFlow Reminder', { body: topMsg }); }catch(e){}
+  }
+}
+
+function snoozeReminders(mins){
+  db.reminder.snoozedUntil = Date.now() + mins*60000;
+  save();
+  dismissBanner();
+  toast(`Reminders snoozed for ${mins} minutes.`);
+}
+function dismissBanner(){ $('reminderBanner').classList.remove('show'); }
+
+function updateReminderSettings(){
+  db.reminder.intervalMinutes = Number($('remInterval').value);
+  db.reminder.sound = $('remSound').checked;
+  save();
+  toast('Reminder settings updated!');
+}
+
+function enableBrowserNotify(){
+  if(!('Notification' in window)){ toast('Browser notifications supported nahi hain.'); return; }
+  Notification.requestPermission().then(p=>{
+    updateNotifyLabel();
+    toast(p==='granted' ? 'Browser notifications enabled! 🔔' : 'Permission denied by browser.');
+  });
+}
+function updateNotifyLabel(){
+  const lbl = $('notifyPermLabel');
+  if(!lbl) return;
+  if(!('Notification' in window)) lbl.textContent = 'Browser notifications unavailable.';
+  else lbl.textContent = 'Notification permission: ' + Notification.permission.toUpperCase();
+  $('reminderStatusPill').textContent = db.reminder.intervalMinutes ? `Remind every ${db.reminder.intervalMinutes}m` : 'Reminders Manual';
+}
+
+/* AI CHATBOT ENGINE */
+function pushBotMessage(text){
+  const time = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  db.chat.push({role:'bot', text, time});
+  if(db.chat.length > 60) db.chat = db.chat.slice(-60);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  if($('aibot').classList.contains('active')) renderChat();
+}
+
+function renderChat(){
+  const box = $('chatMsgs');
+  box.innerHTML = db.chat.map(m=>`
+    <div class="msg ${m.role}">${esc(m.text)}<time>${esc(m.time||'')}</time></div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function clearChat(){
+  db.chat = DEFAULT_DB().chat;
+  save(); renderChat();
+}
+function sendQuick(text){
+  $('chatInput').value = text;
+  sendChat();
+}
+function sendChat(){
+  const inp = $('chatInput');
+  const text = inp.value.trim();
+  if(!text) return;
+  inp.value = '';
+  const time = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  db.chat.push({role:'user', text, time});
+
+  const reply = generateBotReply(text);
+  db.chat.push({role:'bot', text: reply, time});
+  if(db.chat.length > 60) db.chat = db.chat.slice(-60);
+  save();
+  renderChat();
+}
+
+function generateBotReply(raw){
+  const q = raw.toLowerCase().trim();
+  const today = localISO();
+
+  // 1. Add task via natural language: "add task ...", "remind me to ..."
+  if(/^(add task|task add|remind me( to)?|yaad dilana)\b/i.test(raw)){
+    let clean = raw.replace(/^(add task|task add|remind me to|remind me|yaad dilana)\s*/i,'').trim();
+    if(!clean) return 'Task ka title batayein, jaise: "Add task Revise Pharmacognosy at 18:00"';
+
+    let targetDate = today;
+    if(/\btomorrow\b|\bkal\b/i.test(clean)){
+      const d = new Date(); d.setDate(d.getDate()+1);
+      targetDate = localISO(d);
+      clean = clean.replace(/\b(tomorrow|kal)\b/gi,'').trim();
+    } else {
+      clean = clean.replace(/\b(today|aaj)\b/gi,'').trim();
+    }
+
+    let time = '';
+    const timeMatch = clean.match(/\b(?:at\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/i);
+    if(timeMatch && (clean.includes(':') || timeMatch[3] || /\bat\s+\d{1,2}\b/i.test(clean))){
+      let hh = parseInt(timeMatch[1],10);
+      const mm = timeMatch[2] ? parseInt(timeMatch[2],10) : 0;
+      const ap = (timeMatch[3]||'').toLowerCase();
+      if(ap==='pm' && hh<12) hh+=12;
+      if(ap==='am' && hh===12) hh=0;
+      if(hh>=0 && hh<=23 && mm>=0 && mm<=59){
+        time = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+        clean = clean.replace(timeMatch[0],'').trim();
+      }
+    }
+
+    const matchedSub = db.subjects.find(s=>clean.toLowerCase().includes(s.name.toLowerCase()))?.name || '';
+    const title = clean.replace(/\s+/g,' ').trim() || 'Study Task';
+    db.tasks.push({id:uid(), title, subject:matchedSub, priority:'High', date:targetDate, time, done:false});
+    return `✅ Done! Maine task add kar diya:\n• Title: "${title}"\n• Date: ${dateLabel(targetDate)}${time?' at '+time:''}${matchedSub?'\n• Subject: '+matchedSub:''}\n\nMain aapko iska reminder deta rahunga!`;
+  }
+
+  // 2. Attendance query
+  if(/attend|75%|bunk|class/i.test(q)){
+    if(!db.subjects.length) return 'Abhi koi subject add nahi hai. Subjects tab mein jaakar subjects add karein.';
+    const lines = db.subjects.map(s=>{
+      const st = attendanceStats(s.name);
+      if(!st.total) return `• ${s.name}: Abhi koi record nahi`;
+      return `• ${s.name}: ${st.pct}% (${st.present}/${st.total}) — ${st.pct<75 ? `⚠️ ${st.need} more needed for 75%` : '✓ Safe'}`;
+    });
+    return `📊 Aapki Subject-wise Attendance:\n${lines.join('\n')}`;
+  }
+
+  // 3. Exams & Assignments query
+  if(/exam|test|assign|deadline|due|kab/i.test(q)){
+    const exams = db.exams.filter(e=>!e.done).sort((a,b)=>a.date.localeCompare(b.date));
+    const assigns = db.assignments.filter(a=>!a.done).sort((a,b)=>a.date.localeCompare(b.date));
+    let out = '';
+    out += exams.length
+      ? '◷ Upcoming Exams:\n' + exams.map(e=>`• ${e.title} (${dateLabel(e.date)} — ${daysUntil(e.date)}d)`).join('\n')
+      : '◷ Koi upcoming exam scheduled nahi hai.';
+    out += '\n\n';
+    out += assigns.length
+      ? '❐ Pending Assignments:\n' + assigns.map(a=>`• ${a.title} (${dateLabel(a.date)} — ${daysUntil(a.date)}d)`).join('\n')
+      : '❐ Koi pending assignment nahi hai.';
+    return out;
+  }
+
+  // 4. Smart Study Plan / Today's Plan / Priority
+  if(/plan|today|aaj|padhu|suggest|schedule|kya kar|pending|summary/i.test(q)){
+    const todays = db.tasks.filter(t=>t.date===today && !t.done);
+    const overdue = db.tasks.filter(t=>!t.done && t.date<today);
+    const nextExam = db.exams.filter(e=>!e.done && e.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    const lowAtt = db.subjects.map(s=>({name:s.name, ...attendanceStats(s.name)})).filter(x=>x.total>0 && x.pct<75);
+
+    let res = `📅 ${db.name}, aapka Smart Study Overview:\n`;
+    res += overdue.length ? `\n🔴 Overdue (${overdue.length}): ${overdue.slice(0,3).map(t=>t.title).join(', ')}` : '';
+    res += todays.length
+      ? `\n🔵 Aaj ke Pending Tasks (${todays.length}):\n` + todays.map(t=>`• ${t.title}${t.time?' ('+t.time+')':''}`).join('\n')
+      : '\n🟢 Aaj ke saare planned tasks complete/empty hain.';
+    if(nextExam) res += `\n\n🎯 Next Exam Focus: "${nextExam.title}" (${daysUntil(nextExam.date)} din baaki) — Roz kam se kam 1 Pomodoro session iske liye rakhein.`;
+    if(lowAtt.length) res += `\n⚠️ Attendance Alert: ${lowAtt.map(x=>`${x.name} (${x.pct}%)`).join(', ')} par dhyaan dein.`;
+    res += `\n\n💡 Tip: Focus Room mein 25 min timer lagakar top priority se shuru karein!`;
+    return res;
+  }
+
+  // 5. Notes search
+  if(/note|revision|likha/i.test(q)){
+    if(!db.notes.length) return 'Abhi koi notes saved nahi hain. Notes section mein jaakar apna pehla revision note banayein.';
+    return `✎ Aapke paas ${db.notes.length} notes saved hain:\n` + db.notes.slice(0,5).map(n=>`• ${n.title} (${n.subject||'General'})`).join('\n');
+  }
+
+  // 6. Greeting / Help
+  if(/^(hi|hello|hey|namaste|hii|help|kya kar sakte)/i.test(q)){
+    return `Hello ${db.name}! Main aapka poora study record sambhalta hoon. Aap mujhse yeh pooch sakte hain:\n1. "Mera aaj ka plan kya hai?"\n2. "Meri attendance kaisi hai?"\n3. "Upcoming exams aur assignments batao"\n4. "Add task Revise Pharmaceutics tomorrow at 5pm"\n5. "Make a smart study plan"`;
+  }
+
+  // Default intelligent fallback with live stats
+  const pending = db.tasks.filter(t=>!t.done).length;
+  return `Main samajh raha hoon! Abhi aapke paas:\n• ${pending} pending tasks\n• ${db.exams.filter(e=>!e.done).length} upcoming exams\n• ${db.assignments.filter(a=>!a.done).length} pending assignments\n• ${db.focusMinutes} minutes total focus study\n\nPooch ke dekhein: "Aaj ka plan batao", "Attendance check", ya "Add task [topic] at 18:00".`;
+}
+
+/* PROFILE, EXPORT, IMPORT */
+function saveProfile(){
+  db.name = $('profileNameInput').value.trim() || 'Student';
+  db.course = $('profileCourseInput').value.trim();
+  save();
+  toast('Profile saved!');
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(db, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `studyflow-backup-${localISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Backup exported!');
+}
+
+function importData(e){
+  const file = e.target.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const x = JSON.parse(r.result);
+      if(!x || typeof x !== 'object') throw 0;
+      if(!confirm('Import backup and replace current StudyFlow data?')) return;
+      const base = DEFAULT_DB();
+      // Compatible with older StudyFlow JSON exports (string subjects or object subjects)
+      const normSubjects = Array.isArray(x.subjects)
+        ? x.subjects.map(s => typeof s === 'string' ? {id:uid(), name:s, teacher:''} : s)
+        : base.subjects;
+      db = {
+        ...base,
+        ...x,
+        name: x.name || x.profile?.name || 'Student',
+        subjects: normSubjects,
+        tasks: Array.isArray(x.tasks) ? x.tasks : [],
+        assignments: Array.isArray(x.assignments) ? x.assignments : [],
+        exams: Array.isArray(x.exams) ? x.exams : [],
+        notes: Array.isArray(x.notes) ? x.notes : [],
+        attendance: Array.isArray(x.attendance) ? x.attendance : [],
+        reminder: {...base.reminder, ...(x.reminder||{})}
+      };
+      save();
+      toast('Backup imported successfully!');
+    }catch(err){
+      toast('Invalid backup file!');
+    }
+    e.target.value = '';
+  };
+  r.readAsText(file);
+}
+
+function clearAllData(){
+  if(!confirm('Delete all StudyFlow data saved in this browser? Export a backup first!')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  db = DEFAULT_DB();
+  save();
+  toast('All local data cleared.');
+}
+
+/* RENDER ALL */
+function renderAll(){
+  renderDashboard();
+  renderTasksPage();
+  renderPlanner();
+  renderSubjects();
+  renderAssignments();
+  renderExams();
+  renderAttendance();
+  renderNotes();
+  renderActiveAlerts();
+
+  $('timerSessions').textContent = db.sessions;
+  $('timerMinutesTotal').textContent = db.focusMinutes + 'm';
+  $('profileNameInput').value = db.name || '';
+  $('profileCourseInput').value = db.course || '';
+  $('remInterval').value = String(db.reminder.intervalMinutes ?? 30);
+  $('remSound').checked = !!db.reminder.sound;
+  updateNotifyLabel();
+}
+
+/* INIT */
+$('plannerDate').value = localISO();
+$('attDateInput').value = localISO();
+$('calMonth').value = localISO().slice(0,7);
+paintTimer();
+renderAll();
+renderChat();
+
+// Check reminders shortly after launch & then every 20 seconds
+setTimeout(()=>runReminderCheck(false), 1800);
+setInterval(()=>runReminderCheck(false), 20000);
+</script>
+</body>
+</html>
