@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111820">
+<title>StudyFlow — Student workspace</title>
+<style>
+:root{--bg:#111820;--panel:#19232d;--panel2:#202c37;--line:#2c3945;--text:#edf2f5;--muted:#91a0ac;--blue:#8bb9ff;--blue2:#527fb9;--cream:#e8e4d9;--green:#9ac6a7;--amber:#e2bd7e;--red:#df9292;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:1240px;margin:auto;min-height:100vh;display:grid;grid-template-columns:224px 1fr}
+aside{padding:30px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:30px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.mark{width:32px;height:32px;border:1px solid #7897b9;border-radius:10px;display:grid;place-items:center;color:var(--blue);font-weight:800;font-size:17px}.brand strong{letter-spacing:.2px;font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.navlabel{font-size:10px;color:#70808d;letter-spacing:1.7px;text-transform:uppercase;padding:0 10px 8px}
+nav{display:grid;gap:5px}.navbtn{width:100%;border:0;background:transparent;color:#a9b5bf;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px}.navbtn .ico{width:18px;text-align:center;color:#8193a2;font-size:15px}.navbtn.active{background:#253647;color:#eaf3ff}.navbtn.active .ico{color:var(--blue)}
+.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 8px 0;color:var(--muted);font-size:12px}.userline{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;background:#34495c;color:#dceaff;display:grid;place-items:center;font-weight:700}
+main{padding:34px clamp(20px,4vw,52px) 60px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700}.date{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:10px}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.1;letter-spacing:-1.2px;margin:8px 0 7px;font-weight:650}.sub{color:var(--muted);font-size:14px;margin:0}
+.primary{background:var(--blue);color:#142130;border:0;border-radius:9px;padding:10px 15px;font-weight:700;font-size:12px}.quiet{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 22px}.stat{padding:17px 18px;border:1px solid var(--line);border-radius:13px;background:#151f28}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.statnum{font-size:27px;letter-spacing:-1px;margin:10px 0 2px;font-weight:650}.statfoot{font-size:11px;color:#82919d}.stataccent{color:var(--blue)}
+.columns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:16px}.section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.section h2{font-size:15px;margin:0;font-weight:650;letter-spacing:-.2px}.sectionhead small{color:var(--muted);font-size:11px}.tasklist{display:grid;gap:0}.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #2a3640}.task:last-child{border:0}.check{width:18px;height:18px;border:1px solid #647687;border-radius:6px;background:transparent;flex:none;color:#17212b}.check.done{background:var(--blue);border-color:var(--blue)}.tasktitle{font-size:13px}.task.done .tasktitle{text-decoration:line-through;color:#74828d}.taskmeta{font-size:10px;color:var(--muted);margin-top:3px}.taskright{margin-left:auto;color:var(--muted);font-size:10px;white-space:nowrap}
+.progressrow{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:10px 0 7px}.bar{height:6px;background:#2c3944;border-radius:9px;overflow:hidden}.bar span{height:100%;display:block;background:var(--blue);border-radius:9px}
+.agenda{display:grid;gap:12px}.agendaitem{display:grid;grid-template-columns:44px 1fr;gap:12px}.time{font-size:10px;color:var(--blue);padding-top:2px}.agendaevent{border-left:2px solid #688bb3;padding:0 0 2px 12px}.agendaevent strong{font-size:12px;font-weight:600}.agendaevent small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{text-align:center;padding:9px 2px;border-radius:9px;background:#1d2933}.day small{display:block;color:var(--muted);font-size:9px}.day b{display:block;font-size:13px;margin:4px 0}.day.active{background:#2c4258;outline:1px solid #5c80a6}.day .dot{width:4px;height:4px;background:var(--blue);border-radius:50%;margin:4px auto 0}
+.view{display:none}.view.active{display:block}.pagehead{margin-bottom:24px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.muted{color:var(--muted)}.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:#2b3945;color:#b8c9d8}.field{background:#121b23;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px 11px;width:100%;outline:none}.field:focus{border-color:#789fc9}.formrow{display:flex;gap:8px;margin:12px 0}.formrow>*{min-width:0}.empty{color:var(--muted);font-size:12px;padding:18px 0}
+.subjectgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.subject{background:#17222c;border:1px solid var(--line);border-radius:12px;padding:16px}.subject strong{font-size:13px}.subject p{font-size:11px;color:var(--muted);margin:5px 0 12px}
+.note{background:#17222c;border:1px solid var(--line);padding:14px;border-radius:11px;margin:10px 0}.note strong{font-size:13px}.note p{color:var(--muted);font-size:12px;margin:6px 0 0;white-space:pre-wrap}
+.timer{text-align:center;padding:25px}.timerdisplay{font-size:64px;letter-spacing:-3px;font-weight:600;margin:15px 0}.timerbuttons{display:flex;justify-content:center;gap:8px}
+.modalback{position:fixed;inset:0;background:#05090dcc;display:none;place-items:center;padding:18px;z-index:5}.modalback.show{display:grid}.modal{width:min(440px,100%);background:#1a2631;border:1px solid var(--line);border-radius:16px;padding:22px}.modal h3{margin:0 0 14px}.modal label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.mobilebar{display:none}
+@media(max-width:850px){.app{grid-template-columns:1fr}aside{display:none}main{padding:23px 17px 90px}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#151f28;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:4}.mobilebar button{background:none;border:0;color:#91a0ac;font-size:9px;display:grid;gap:3px;justify-items:center}.mobilebar button span{font-size:17px}.mobilebar button.active{color:var(--blue)}}
+@media(max-width:420px){.stats{gap:8px}.stat{padding:13px}.statnum{font-size:23px}.top{align-items:flex-start}.topright .quiet{display:none}.subjectgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="mark">S</div><div><strong>StudyFlow</strong><small>Student workspace</small></div></div>
+ <div><div class="navlabel">Workspace</div><nav id="sidenav">
+  <button class="navbtn active" data-view="home"><span class="ico">⌂</span>Overview</button>
+  <button class="navbtn" data-view="tasks"><span class="ico">✓</span>My tasks</button>
+  <button class="navbtn" data-view="planner"><span class="ico">▦</span>Study planner</button>
+  <button class="navbtn" data-view="subjects"><span class="ico">▤</span>Subjects</button>
+  <button class="navbtn" data-view="exams"><span class="ico">◷</span>Exams & deadlines</button>
+  <button class="navbtn" data-view="attendance"><span class="ico">▥</span>Attendance</button>
+  <button class="navbtn" data-view="notes"><span class="ico">✎</span>Notes</button>
+  <button class="navbtn" data-view="focus"><span class="ico">◉</span>Focus room</button>
+  <button class="navbtn" data-view="insights"><span class="ico">↗</span>Insights</button>
+ </nav></div>
+ <div class="sidebottom"><div class="userline"><div class="avatar" id="avatar">A</div><div><strong id="sideName" style="color:var(--text)">Student</strong><div>Personal workspace</div></div></div></div>
+</aside>
+<main>
+ <div class="top"><div><div class="eyebrow">Your workspace</div><div class="date" id="today"></div></div><div class="topright"><button class="quiet" onclick="exportData()">Export backup</button><button class="primary" onclick="openTask()">＋ Add task</button></div></div>
+ <section class="view active" id="home">
+  <div><h1 id="greeting">A clearer day starts here.</h1><p class="sub">A little progress, made consistently.</p></div>
+  <div class="stats">
+   <div class="stat"><div class="stathead">TASKS COMPLETED <span>↗</span></div><div class="statnum" id="doneStat">0</div><div class="statfoot">of <span id="totalStat">0</span> planned today</div></div>
+   <div class="stat"><div class="stathead">STUDY TIME <span>◷</span></div><div class="statnum" id="studyStat">0m</div><div class="statfoot">focused this week</div></div>
+   <div class="stat"><div class="stathead">UPCOMING <span>⌁</span></div><div class="statnum" id="upcomingStat">0</div><div class="statfoot">exams & deadlines</div></div>
+   <div class="stat"><div class="stathead">ATTENDANCE <span>▥</span></div><div class="statnum" id="attendanceStat">—</div><div class="statfoot">across your subjects</div></div>
+  </div>
+  <div class="columns"><div>
+   <div class="section"><div class="sectionhead"><h2>Today's priorities</h2><small id="taskCount">0 items</small></div><div class="progressrow"><span>Daily progress</span><span id="progressLabel">0%</span></div><div class="bar"><span id="progressBar" style="width:0%"></span></div><div class="tasklist" id="homeTasks"></div></div>
+   <div class="section"><div class="sectionhead"><h2>This week</h2><small>Study rhythm</small></div><div class="week" id="weekStrip"></div></div>
+  </div><div>
+   <div class="section"><div class="sectionhead"><h2>Next on your schedule</h2><small>Today</small></div><div class="agenda" id="agenda"></div></div>
+   <div class="section"><div class="sectionhead"><h2>Upcoming deadlines</h2><button class="quiet" onclick="showView('exams')">View all</button></div><div id="miniDeadlines"></div></div>
+  </div></div>
+ </section>
+ <section class="view" id="tasks"><div class="pagehead"><div class="eyebrow">Stay on track</div><h1>My tasks</h1><p class="sub">Keep the next step visible. The rest gets easier.</p></div><div class="section"><div class="sectionhead"><h2>Task list</h2><button class="primary" onclick="openTask()">＋ New task</button></div><div class="tasklist" id="allTasks"></div></div></section>
+ <section class="view" id="planner"><div class="pagehead"><div class="eyebrow">Make time for learning</div><h1>Study planner</h1><p class="sub">A simple plan for focused study sessions.</p></div><div class="section"><div class="sectionhead"><h2>Study sessions</h2><button class="primary" onclick="openSession()">＋ Add session</button></div><div id="sessions"></div></div></section>
+ <section class="view" id="subjects"><div class="pagehead"><div class="eyebrow">Your coursework</div><h1>Subjects</h1><p class="sub">Keep your classes and progress in one place.</p></div><div class="section"><div class="sectionhead"><h2>My subjects</h2><button class="primary" onclick="addSubject()">＋ Add subject</button></div><div class="subjectgrid" id="subjectGrid"></div></div></section>
+ <section class="view" id="exams"><div class="pagehead"><div class="eyebrow">Be ready ahead of time</div><h1>Exams & deadlines</h1><p class="sub">See important dates before they sneak up on you.</p></div><div class="section"><div class="sectionhead"><h2>Important dates</h2><button class="primary" onclick="addDeadline()">＋ Add date</button></div><div id="deadlines"></div></div></section>
+ <section class="view" id="attendance"><div class="pagehead"><div class="eyebrow">Keep a steady record</div><h1>Attendance</h1><p class="sub">Track classes attended and review your percentage.</p></div><div class="section"><div class="sectionhead"><h2>Subject attendance</h2><button class="primary" onclick="addAttendance()">＋ Add subject</button></div><div id="attendanceList"></div></div></section>
+ <section class="view" id="notes"><div class="pagehead"><div class="eyebrow">Keep useful things close</div><h1>Notes</h1><p class="sub">Quick thoughts, reminders and revision points.</p></div><div class="section"><div class="sectionhead"><h2>Your notes</h2><button class="primary" onclick="addNote()">＋ New note</button></div><div id="notesList"></div></div></section>
+ <section class="view" id="focus"><div class="pagehead"><div class="eyebrow">One thing at a time</div><h1>Focus room</h1><p class="sub">Set a timer, put distractions aside, and begin.</p></div><div class="section timer"><div class="eyebrow">POMODORO SESSION</div><div class="timerdisplay" id="timer">25:00</div><div class="muted" id="timerStatus">Ready when you are.</div><div class="timerbuttons" style="margin-top:18px"><button class="primary" id="timerToggle" onclick="toggleTimer()">Start focus</button><button class="quiet" onclick="resetTimer()">Reset</button></div><p class="muted" style="font-size:11px;margin-top:20px">Each completed focus session is added to your study-time total.</p></div></section>
+ <section class="view" id="insights"><div class="pagehead"><div class="eyebrow">Small steps add up</div><h1>Insights</h1><p class="sub">A simple view of your study activity.</p></div><div class="stats"><div class="stat"><div class="stathead">COMPLETED TASKS</div><div class="statnum" id="insDone">0</div><div class="statfoot">all time</div></div><div class="stat"><div class="stathead">FOCUS SESSIONS</div><div class="statnum" id="insSessions">0</div><div class="statfoot">completed</div></div></div><div class="section"><h2>Weekly consistency</h2><div id="insightBars" style="margin-top:18px"></div></div></section>
+ <div class="section" style="margin-top:8px"><div class="sectionhead"><h2>Workspace settings</h2><small>Saved on this device</small></div><div class="formrow"><input class="field" id="profileName" placeholder="Your name"><button class="quiet" onclick="saveName()">Save name</button></div><div class="formrow"><button class="quiet" onclick="importData()">Import backup</button><button class="quiet" onclick="clearData()">Clear local data</button></div><div class="muted" style="font-size:10px">Your information stays in this browser on this device. Cloud sync and account login are not enabled in this version.</div></div>
+</main>
+</div>
+<div class="mobilebar" id="mobilebar">
+<button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="tasks"><span>✓</span>Tasks</button><button data-view="planner"><span>▦</span>Planner</button><button data-view="notes"><span>✎</span>Notes</button><button data-view="focus"><span>◉</span>Focus</button>
+</div>
+<div class="modalback" id="modal"><div class="modal"><h3 id="modalTitle">Add task</h3><div id="modalBody"></div><div class="modalactions"><button class="quiet" onclick="closeModal()">Cancel</button><button class="primary" id="modalSave">Save</button></div></div></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+<script>
+const $=id=>document.getElementById(id), todayISO=()=>new Date().toISOString().slice(0,10);
+const fresh={name:"Student",tasks:[],sessions:[],subjects:[],deadlines:[],attendance:[],notes:[],focusMinutes:0,focusSessions:0,history:{}};
+let data;try{data={...fresh,...JSON.parse(localStorage.getItem("studyflow_v2")||"{}")}}catch{data={...fresh}}
+function save(){localStorage.setItem("studyflow_v2",JSON.stringify(data));render()}
+function dateLabel(d){return new Date(d+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo({top:0,behavior:"smooth"});render()}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function openModal(title,body,onSave){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalSave").onclick=()=>{onSave();closeModal()};$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+function openTask(){openModal("Add a task",'<label>Task title</label><input class="field" id="fTitle" placeholder="e.g. Revise lecture notes"><label>Due date</label><input class="field" id="fDate" type="date" value="'+todayISO()+'"><label>Subject (optional)</label><input class="field" id="fSubject" placeholder="e.g. Pharmacology">',()=>{let t=$("fTitle").value.trim();if(t){data.tasks.push({id:Date.now(),title:t,date:$("fDate").value||todayISO(),subject:$("fSubject").value,done:false});save()}})}
+function taskHTML(t){return '<div class="task '+(t.done?'done':'')+'"><button class="check '+(t.done?'done':'')+'" onclick="toggleTask('+t.id+')">'+(t.done?'✓':'')+'</button><div><div class="tasktitle">'+esc(t.title)+'</div><div class="taskmeta">'+esc(t.subject||"Personal")+' · '+dateLabel(t.date)+'</div></div><button class="quiet taskright" onclick="deleteTask('+t.id+')">Remove</button></div>'}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t){t.done=!t.done;if(t.done)data.history[t.date]=(data.history[t.date]||0)+1;save()}}
+function deleteTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save()}
+function openSession(){openModal("Plan a study session",'<label>Topic</label><input class="field" id="sTitle" placeholder="e.g. Cell biology revision"><label>Date</label><input class="field" id="sDate" type="date" value="'+todayISO()+'"><label>Time</label><input class="field" id="sTime" type="time" value="17:00"><label>Duration (minutes)</label><input class="field" id="sDuration" type="number" value="45" min="5">',()=>{let title=$("sTitle").value.trim();if(title)data.sessions.push({id:Date.now(),title,date:$("sDate").value,time:$("sTime").value,duration:+$("sDuration").value||45});save()})}
+function addSubject(){openModal("Add subject",'<label>Subject name</label><input class="field" id="subName" placeholder="e.g. Human Anatomy"><label>Teacher / note (optional)</label><input class="field" id="subInfo" placeholder="Short detail">',()=>{let n=$("subName").value.trim();if(n)data.subjects.push({id:Date.now(),name:n,info:$("subInfo").value});save()})}
+function addDeadline(){openModal("Add important date",'<label>Title</label><input class="field" id="dTitle" placeholder="e.g. Pharmacognosy exam"><label>Date</label><input class="field" id="dDate" type="date"><label>Type</label><select class="field" id="dType"><option>Exam</option><option>Assignment</option><option>Other</option></select>',()=>{let n=$("dTitle").value.trim();if(n&&$("dDate").value)data.deadlines.push({id:Date.now(),title:n,date:$("dDate").value,type:$("dType").value});save()})}
+function addAttendance(){openModal("Add attendance subject",'<label>Subject</label><input class="field" id="aName" placeholder="Subject name"><label>Classes attended</label><input class="field" id="aPresent" type="number" min="0" value="0"><label>Total classes held</label><input class="field" id="aTotal" type="number" min="0" value="0">',()=>{let n=$("aName").value.trim();if(n)data.attendance.push({id:Date.now(),name:n,present:+$("aPresent").value,total:+$("aTotal").value});save()})}
+function addNote(){openModal("New note",'<label>Title</label><input class="field" id="nTitle" placeholder="Note title"><label>Note</label><textarea class="field" id="nBody" rows="5" placeholder="Write something worth remembering..."></textarea>',()=>{let t=$("nTitle").value.trim();if(t)data.notes.unshift({id:Date.now(),title:t,body:$("nBody").value});save()})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function removeItem(arr,id){data[arr]=data[arr].filter(x=>x.id!==id);save()}
+function render(){
+ const now=new Date(),iso=todayISO(),todays=data.tasks.filter(t=>t.date===iso),done=todays.filter(t=>t.done).length,pct=todays.length?Math.round(done/todays.length*100):0;
+ $("today").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("greeting").textContent=(now.getHours()<12?"Good morning":now.getHours()<17?"Good afternoon":"Good evening")+", "+data.name+".";
+ $("sideName").textContent=data.name;$("avatar").textContent=(data.name[0]||"S").toUpperCase();$("profileName").value=data.name;
+ $("doneStat").textContent=done;$("totalStat").textContent=todays.length;$("taskCount").textContent=todays.length+" items";$("progressLabel").textContent=pct+"%";$("progressBar").style.width=pct+"%";
+ $("homeTasks").innerHTML=todays.length?todays.map(taskHTML).join(""):'<div class="empty">No tasks planned for today. Add one small priority to get started.</div>';
+ $("allTasks").innerHTML=data.tasks.length?data.tasks.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(taskHTML).join(""):'<div class="empty">Your task list is clear. Add a task when you are ready.</div>';
+ const upcoming=data.deadlines.filter(d=>d.date>=iso).sort((a,b)=>a.date.localeCompare(b.date));$("upcomingStat").textContent=upcoming.length;
+ $("miniDeadlines").innerHTML=upcoming.slice(0,3).map(d=>'<div class="listrow"><div><strong style="font-size:12px">'+esc(d.title)+'</strong><div class="muted" style="font-size:10px">'+esc(d.type)+' · '+dateLabel(d.date)+'</div></div><span class="pill">'+Math.max(0,Math.ceil((new Date(d.date)-new Date(iso))/(86400000)))+' days</span></div>').join("")||'<div class="empty">No upcoming dates added.</div>';
+ $("deadlines").innerHTML=data.deadlines.length?data.deadlines.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=>'<div class="listrow"><div><strong style="font-size:13px">'+esc(d.title)+'</strong><div class="muted" style="font-size:11px">'+esc(d.type)+' · '+dateLabel(d.date)+'</div></div><button class="quiet" onclick="removeItem(\\'deadlines\\','+d.id+')">Remove</button></div>').join(""):'<div class="empty">Add an exam or assignment date to see it here.</div>';
+ const sess=data.sessions.filter(s=>s.date===iso).sort((a,b)=>a.time.localeCompare(b.time));$("agenda").innerHTML=sess.map(s=>'<div class="agendaitem"><div class="time">'+esc(s.time)+'</div><div class="agendaevent"><strong>'+esc(s.title)+'</strong><small>'+s.duration+' min planned</small></div></div>').join("")||'<div class="empty">No study sessions planned for today.</div>';
+ $("sessions").innerHTML=data.sessions.length?data.sessions.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(s=>'<div class="listrow"><div><strong style="font-size:13px">'+esc(s.title)+'</strong><div class="muted" style="font-size:11px">'+dateLabel(s.date)+' · '+esc(s.time)+' · '+s.duration+' min</div></div><button class="quiet" onclick="removeItem(\\'sessions\\','+s.id+')">Remove</button></div>').join(""):'<div class="empty">Your planned study sessions will appear here.</div>';
+ $("subjectGrid").innerHTML=data.subjects.map(s=>'<div class="subject"><strong>'+esc(s.name)+'</strong><p>'+esc(s.info||"Your subject workspace")+'</p><button class="quiet" onclick="removeItem(\\'subjects\\','+s.id+')">Remove</button></div>').join("")||'<div class="empty">Add your first subject to organise your coursework.</div>';
+ $("attendanceList").innerHTML=data.attendance.map(a=>{let p=a.total?Math.round(a.present/a.total*100):0;return '<div class="listrow"><div style="flex:1"><strong style="font-size:13px">'+esc(a.name)+'</strong><div class="muted" style="font-size:10px">'+a.present+' attended of '+a.total+' classes</div><div class="bar" style="margin-top:8px"><span style="width:'+p+'%"></span></div></div><strong>'+p+'%</strong><button class="quiet" onclick="removeItem(\\'attendance\\','+a.id+')">×</button></div>'}).join("")||'<div class="empty">Add subjects and enter class counts to track attendance.</div>';
+ $("attendanceStat").textContent=data.attendance.length?Math.round(data.attendance.reduce((n,a)=>n+(a.total?a.present/a.total*100:0),0)/data.attendance.length)+"%":"—";
+ $("notesList").innerHTML=data.notes.map(n=>'<div class="note"><div style="display:flex;justify-content:space-between;gap:8px"><strong>'+esc(n.title)+'</strong><button class="quiet" onclick="removeItem(\\'notes\\','+n.id+')">Remove</button></div><p>'+esc(n.body)+'</p></div>').join("")||'<div class="empty">No notes yet. Save a useful thought or revision point.</div>';
+ $("studyStat").textContent=data.focusMinutes>=60?Math.floor(data.focusMinutes/60)+"h "+data.focusMinutes%60+"m":data.focusMinutes+"m";
+ $("insDone").textContent=data.tasks.filter(t=>t.done).length;$("insSessions").textContent=data.focusSessions;
+ $("weekStrip").innerHTML=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-d.getDay()+i);let k=d.toISOString().slice(0,10);return '<div class="day '+(k===iso?'active':'')+'"><small>'+d.toLocaleDateString("en",{weekday:"short"})+'</small><b>'+d.getDate()+'</b><div class="dot" style="opacity:'+(data.history[k]?1:0.15)+'"></div></div>'}).join("");
+ $("insightBars").innerHTML=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);let k=d.toISOString().slice(0,10),v=data.history[k]||0;return '<div class="progressrow"><span>'+d.toLocaleDateString("en",{weekday:"short",day:"numeric"})+'</span><span>'+v+' tasks</span></div><div class="bar" style="margin-bottom:12px"><span style="width:'+Math.min(100,v*20)+'%"></span></div>'}).join("");
+}
+function saveName(){let n=$("profileName").value.trim();if(n){data.name=n;save()}}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="studyflow-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(){$("importFile").click()}
+$("importFile").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data={...fresh,...JSON.parse(r.result)};save();alert("Backup imported.")}catch{alert("This backup file could not be read.")}};r.readAsText(f)});
+function clearData(){if(confirm("Clear all StudyFlow data saved in this browser? Export a backup first if you need it.")){data={...fresh};save()}}
+let remaining=1500,interval=null;
+function paintTimer(){$("timer").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
+function toggleTimer(){if(interval){clearInterval(interval);interval=null;$("timerToggle").textContent="Resume focus";$("timerStatus").textContent="Paused."}else{$("timerToggle").textContent="Pause";$("timerStatus").textContent="Focus in progress.";interval=setInterval(()=>{remaining--;paintTimer();if(remaining<=0){clearInterval(interval);interval=null;data.focusMinutes+=25;data.focusSessions++;save();remaining=1500;paintTimer();$("timerToggle").textContent="Start focus";$("timerStatus").textContent="Session complete. Take a short break."}},1000)}}
+function resetTimer(){clearInterval(interval);interval=null;remaining=1500;paintTimer();$("timerToggle").textContent="Start focus";$("timerStatus").textContent="Ready when you are."}
+render();
+</script>
+</body></html>

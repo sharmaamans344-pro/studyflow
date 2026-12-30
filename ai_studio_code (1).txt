@@ -1,0 +1,17 @@
+{
+  "name": "StudyFlow — Student Workspace & Nova 2D AI",
+  "short_name": "StudyFlow",
+  "description": "Professional workspace for school, college & exam students with Nova 2D AI companion.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0d13",
+  "theme_color": "#0b0d13",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='120' fill='%23111522'/%3E%3Ccircle cx='256' cy='266' r='150' fill='%236366f1'/%3E%3Ccircle cx='256' cy='266' r='128' fill='%23eef2ff'/%3E%3Ccircle cx='206' cy='252' r='22' fill='%23111522'/%3E%3Ccircle cx='306' cy='252' r='22' fill='%23111522'/%3E%3Ccircle cx='199' cy='244' r='7' fill='%23fff'/%3E%3Ccircle cx='299' cy='244' r='7' fill='%23fff'/%3E%3Cpath d='M232 294c14 16 34 16 48 0' stroke='%23111522' stroke-width='12' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='256' cy='86' r='22' fill='%2338bdf8'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
